@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether Biblioteca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#eceae4; --page:#f8f7f4; --page-2:#f2f0eb;
+  --ink:#15171c; --ink-2:#3a3f49; --ink-3:#6b7280; --ink-4:#9aa0aa;
+  --rule:#d6d3cb; --rule-2:#c2beb4;
+  --marine:#1f34a8; --marine-soft:#e6e8f7; --seal:#a3251b; --moss:#4a6b3f;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:Newsreader,Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--marine);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:400}
+.label{font-family:Karla,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.sans{font-family:Karla,system-ui,sans-serif}
+
+/* header */
+.masthead{background:var(--page);border-bottom:1px solid var(--rule-2)}
+.masthead .top{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:26px;padding:16px 30px}
+.logo{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;letter-spacing:-.01em}
+.logo .ae{font-style:italic}
+.logo sup{font-family:Karla,sans-serif;font-size:9px;font-weight:700;letter-spacing:.2em;vertical-align:super;color:var(--marine)}
+.masthead nav{display:flex;gap:22px;margin-left:8px}
+.masthead nav a{font-family:Karla,sans-serif;font-size:13.5px;font-weight:500;color:var(--ink-2);padding-bottom:2px;border-bottom:1.5px solid transparent}
+.masthead nav a:hover{color:var(--ink);border-color:var(--rule-2)}
+.masthead nav a[aria-current="page"]{color:var(--marine);border-color:var(--marine)}
+.searchline{margin-left:auto;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--rule-2);padding:4px 2px;min-width:260px}
+.searchline:focus-within{border-color:var(--marine)}
+.searchline svg{width:15px;height:15px;stroke:var(--ink-4);fill:none;stroke-width:1.8}
+.searchline input{flex:1;background:none;border:0;outline:none;font-family:Karla,sans-serif;font-size:14px;color:var(--ink)}
+.searchline input::placeholder{color:var(--ink-4)}
+.btn{font-family:Karla,sans-serif;font-size:13px;font-weight:600;border:1px solid var(--ink);padding:7px 15px;transition:.16s}
+.btn:hover{background:var(--ink);color:var(--page)}
+.btn.fill{background:var(--marine);border-color:var(--marine);color:#fff}
+.btn.fill:hover{background:#16268a;border-color:#16268a}
+
+/* hero strip */
+.strip{background:var(--page);border-bottom:1px solid var(--rule-2)}
+.strip-inner{max-width:1320px;margin:0 auto;padding:34px 30px 30px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:52px;align-items:start}
+.strip h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(34px,4.6vw,54px);line-height:1.03;letter-spacing:-.01em;text-wrap:balance;margin-bottom:14px}
+.strip h1 em{font-style:italic;color:var(--marine)}
+.strip .lead{font-size:18px;color:var(--ink-2);max-width:58ch;margin:0}
+.strip .lead .drop{float:left;font-family:"Instrument Serif",serif;font-size:56px;line-height:.82;padding:5px 9px 0 0;color:var(--seal)}
+.ledger{border-top:2px solid var(--ink);padding-top:12px}
+.ledger .row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule);font-family:Karla,sans-serif;font-size:13px;color:var(--ink-3)}
+.ledger .row b{font-family:Newsreader,serif;font-size:20px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.ledger .note{font-size:13px;color:var(--ink-3);margin-top:10px;font-style:italic}
+
+/* body layout */
+.sheet{max-width:1320px;margin:0 auto;padding:0 30px 80px;display:grid;grid-template-columns:206px minmax(0,1fr);gap:44px;align-items:start}
+.index{position:sticky;top:22px;padding-top:28px}
+.index h3{border-bottom:1px solid var(--ink);padding-bottom:7px;margin-bottom:10px}
+.index .item{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:5px 0;color:var(--ink-2);font-size:15px;border-bottom:1px solid var(--rule)}
+.index .item:hover{color:var(--marine)}
+.index .item[aria-pressed="true"]{color:var(--marine);font-weight:500}
+.index .item span{font-family:Karla,sans-serif;font-size:11.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.index .block{margin-bottom:28px}
+.index .aside-note{font-size:14px;font-style:italic;color:var(--ink-3);border-left:2px solid var(--seal);padding-left:12px}
+
+.catalogue{padding-top:28px;min-width:0}
+.cat-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:2px}
+.cat-head h2{font-family:"Instrument Serif",serif;font-size:26px}
+.cat-head .count{margin-left:auto;font-family:Karla,sans-serif;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:0 44px}
+.entry{
+  display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;width:100%;
+  padding:20px 0;border-bottom:1px solid var(--rule);transition:.18s;
+}
+.entry:hover{background:linear-gradient(90deg,var(--page-2),transparent 92%)}
+.plate{width:88px;height:110px;overflow:hidden;background:var(--page-2);box-shadow:0 1px 0 var(--rule-2);position:relative}
+.plate svg{width:100%;height:100%;display:block}
+.plate::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(21,23,28,.14)}
+.entry-main{min-width:0}
+.entry .cat-no{font-family:Karla,sans-serif;font-size:11px;letter-spacing:.14em;color:var(--ink-4);margin-bottom:4px}
+.entry h3{font-family:"Instrument Serif",serif;font-size:23px;line-height:1.12;letter-spacing:-.005em}
+.entry h3 .seal{color:var(--marine);font-size:14px;vertical-align:super}
+.entry .by{font-family:Karla,sans-serif;font-size:12.5px;color:var(--ink-3);margin:2px 0 8px}
+.entry .quote{font-style:italic;color:var(--seal);margin:0 0 6px;font-size:16px}
+.entry .desc{margin:0 0 10px;color:var(--ink-2);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.entry .foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:Karla,sans-serif;font-size:11.5px;color:var(--ink-3)}
+.entry .tag{border:1px solid var(--rule-2);padding:2px 8px;border-radius:99px}
+.entry .num{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink-4)}
+.entry .num b{color:var(--ink-2);font-weight:600}
+
+/* reading view */
+.reader{display:none}
+body[data-view="chat"] .reader{display:block}
+body[data-view="chat"] .browse{display:none}
+.reader-bar{background:var(--page);border-bottom:1px solid var(--rule-2);position:sticky;top:0;z-index:20}
+.reader-bar .in{max-width:1320px;margin:0 auto;padding:12px 30px;display:flex;align-items:center;gap:16px}
+.reader-bar .back{font-family:Karla,sans-serif;font-size:13px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:7px}
+.reader-bar .back:hover{color:var(--marine)}
+.reader-bar .plate-sm{width:30px;height:38px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule-2)}
+.reader-bar .plate-sm svg{width:100%;height:100%}
+.reader-bar h2{font-family:"Instrument Serif",serif;font-size:20px}
+.reader-bar .chapter{font-family:Karla,sans-serif;font-size:12px;color:var(--ink-3)}
+.reader-bar .tools{margin-left:auto;display:flex;gap:8px}
+.page{max-width:1320px;margin:0 auto;padding:0 30px 90px;display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:52px;align-items:start}
+.script{padding:38px 0 0;max-width:70ch}
+.script .chapter-title{font-family:"Instrument Serif",serif;font-size:32px;margin-bottom:4px}
+.script .scene-note{font-family:Karla,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:26px}
+.turn{margin-bottom:26px}
+.turn .speaker{font-family:Karla,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--marine);margin-bottom:6px}
+.turn.me .speaker{color:var(--seal)}
+.turn p{margin:0 0 12px;font-size:17.5px;line-height:1.7}
+.turn p:last-child{margin:0}
+.turn em{font-style:italic;color:var(--ink-3)}
+.turn.me{padding-left:22px;border-left:2px solid var(--rule-2)}
+.write{margin-top:34px;border-top:2px solid var(--ink);padding-top:18px}
+.write textarea{
+  width:100%;border:0;background:none;outline:none;resize:none;min-height:96px;
+  font-family:Newsreader,serif;font-size:17.5px;line-height:1.7;color:var(--ink);
+}
+.write textarea::placeholder{color:var(--ink-4);font-style:italic}
+.write .row{display:flex;align-items:center;gap:12px;margin-top:10px}
+.write .hint{font-family:Karla,sans-serif;font-size:12px;color:var(--ink-3)}
+.margin{padding-top:44px;position:sticky;top:70px}
+.margin h3{border-bottom:1px solid var(--ink);padding-bottom:7px;margin-bottom:11px}
+.margin .block{margin-bottom:26px}
+.margin p{margin:0;font-size:15px;color:var(--ink-2)}
+.margin .kv{display:flex;justify-content:space-between;font-family:Karla,sans-serif;font-size:12.5px;color:var(--ink-3);padding:5px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.margin .kv b{color:var(--ink);font-weight:600}
+.margin .kv:last-child{border-bottom:0}
+.bar-meter{height:4px;background:var(--rule);margin:8px 0 4px}
+.bar-meter i{display:block;height:100%;background:var(--marine)}
+.pull{font-family:"Instrument Serif",serif;font-style:italic;font-size:19px;line-height:1.35;color:var(--ink);border-left:2px solid var(--seal);padding-left:14px}
+
+footer.colophon{border-top:1px solid var(--rule-2);background:var(--page)}
+.colophon .in{max-width:1320px;margin:0 auto;padding:22px 30px;display:flex;gap:20px;flex-wrap:wrap;font-family:Karla,sans-serif;font-size:12.5px;color:var(--ink-3)}
+.colophon .in .sp{margin-left:auto}
+
+@media (max-width:1100px){
+  .strip-inner{grid-template-columns:1fr;gap:26px}
+  .page{grid-template-columns:1fr}
+  .margin{position:static;padding-top:0}
+}
+@media (max-width:860px){
+  .sheet{grid-template-columns:1fr;gap:20px}
+  .index{position:static}
+  .index .block:not(:first-child){display:none}
+  .index .item{display:inline-flex;gap:8px;width:auto;margin-right:14px;border-bottom:0}
+  .masthead nav{display:none}
+  .entries{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .masthead .top,.strip-inner,.sheet,.page,.reader-bar .in{padding-left:16px;padding-right:16px}
+  .searchline{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-view="browse">
+
+<header class="masthead">
+  <div class="top">
+    <div class="logo"><span class="ae">Æ</span>ther <sup>Biblioteca</sup></div>
+    <nav>
+      <a href="#" aria-current="page">Catálogo</a>
+      <a href="#">Colecciones</a>
+      <a href="#">Autores</a>
+      <a href="#">Tus partidas</a>
+    </nav>
+    <label class="searchline">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar en el catálogo…" aria-label="Buscar personajes">
+    </label>
+    <button class="btn">Entrar</button>
+    <button class="btn fill">Publicar ficha</button>
+  </div>
+</header>
+
+<div class="browse">
+  <section class="strip">
+    <div class="strip-inner">
+      <div>
+        <div class="label" style="color:var(--seal);margin-bottom:12px">Fondo general · edición de agosto</div>
+        <h1>Un catálogo de personas que <em>solo existen cuando alguien las lee.</em></h1>
+        <p class="lead"><span class="drop">C</span>ada ficha es una obra corta: una voz, un escenario y una primera escena escrita a mano por su autor. Elige una, entra como quien quieras ser y la historia se escribe entre los dos, turno a turno, sin prisa y sin final previsto.</p>
+      </div>
+      <div class="ledger">
+        <div class="label" style="color:var(--ink-3);margin-bottom:10px">El fondo, hoy</div>
+        <div class="row"><span>Fichas catalogadas</span><b>2 513 084</b></div>
+        <div class="row"><span>Partidas abiertas</span><b>41 920</b></div>
+        <div class="row"><span>Autores publicando</span><b>112 407</b></div>
+        <div class="row"><span>Idiomas</span><b>18</b></div>
+        <p class="note">Todo lo que se envía al modelo está a la vista en cada ficha. Sin letra pequeña.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet">
+    <aside class="index">
+      <div class="block">
+        <h3 class="label">Materias</h3>
+        <div id="tagindex"></div>
+      </div>
+      <div class="block">
+        <h3 class="label">Extensión</h3>
+        <button class="item">Breve <span>&lt; 2k</span></button>
+        <button class="item">Media <span>2–4k</span></button>
+        <button class="item">Extensa <span>&gt; 4k</span></button>
+      </div>
+      <div class="block">
+        <p class="aside-note">Las fichas marcadas con ✦ han sido revisadas por el equipo editorial.</p>
+      </div>
+    </aside>
+
+    <main class="catalogue">
+      <div class="cat-head">
+        <h2>Entradas del catálogo</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="entries" id="entries"></div>
+    </main>
+  </div>
+</div>
+
+<div class="reader">
+  <div class="reader-bar">
+    <div class="in">
+      <button class="back" onclick="closeChat()">← Volver al catálogo</button>
+      <div class="plate-sm" id="chatAva"></div>
+      <h2 id="chatName"></h2>
+      <span class="chapter" id="chatSub"></span>
+      <div class="tools">
+        <button class="btn">Reescribir turno</button>
+        <button class="btn">Exportar</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+    <article class="script">
+      <div class="chapter-title" id="chapTitle">Capítulo tercero — El bloqueo de Ánsar</div>
+      <div class="scene-note">Cubierta de popa · 04:12 · viento del noreste</div>
+      <div id="turns"></div>
+      <div class="write">
+        <div class="label" style="color:var(--ink-4);margin-bottom:8px">Tu turno</div>
+        <textarea placeholder="Escribe lo que dices, o narra lo que haces entre *asteriscos*…" aria-label="Tu turno"></textarea>
+        <div class="row">
+          <button class="btn fill">Continuar la escena</button>
+          <span class="hint">Enter para salto de línea · ⌘↵ para enviar</span>
+        </div>
+      </div>
+    </article>
+    <aside class="margin">
+      <div class="block">
+        <h3 class="label">Tu papel</h3>
+        <p><b>Sombra.</b> Contrabandista sin barco, con una deuda que ya no puedes pagar y un nombre que conviene no repetir en puerto.</p>
+      </div>
+      <div class="block">
+        <h3 class="label">Memoria de la obra</h3>
+        <div class="bar-meter"><i style="width:62%"></i></div>
+        <div class="kv"><span>Contexto</span><b>4 980 / 8 000</b></div>
+        <div class="kv"><span>Turnos</span><b>24</b></div>
+        <div class="kv"><span>Ficha</span><b>3.1k tokens</b></div>
+      </div>
+      <div class="block">
+        <h3 class="label">Anotación</h3>
+        <p class="pull">«La tripulación aún no sabe lo del cargamento. Ella sí.»</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="colophon">
+  <div class="in">
+    <span>Æther Biblioteca — catálogo abierto de personajes</span>
+    <span>Compuesto en Instrument Serif y Newsreader</span>
+    <span class="sp">Normas de la casa · Autores · API</span>
+  </div>
+</footer>
+
+<script>
+const CHARS=[
+ {id:"valeria",no:"MS 0417",name:"Valeria Ítaca",author:"nocheazul",v:true,hue:214,tagline:"«El cargamento no era tuyo. Dime de quién.»",blurb:"Capitana de la Nao Errante. Te sacó del agua por lástima y ahora la flota imperial la persigue por tu culpa. Tienes hasta el amanecer para explicarte.",tags:["Aventura","Fantasía"],chats:"37.4k",tokens:"3.1k"},
+ {id:"kael",no:"MS 0231",name:"Kael Ordóñez",author:"vidrio_roto",v:true,hue:196,tagline:"«En Nueva Cádiz nadie muere de accidente.»",blurb:"Detective suspendido, tres pisos de expedientes y una prótesis que falla cuando llueve. El caso que le quitaron acaba de aparecer en tu puerta.",tags:["Misterio","Ciencia ficción"],chats:"21.8k",tokens:"4.4k"},
+ {id:"isolde",no:"MS 0902",name:"Isolde de Brañagal",author:"tejedora",v:false,hue:104,tagline:"«Toca esa planta y te quedas sin dedo.»",blurb:"La herbolaria del bosque acepta un aprendiz por primera vez en cuarenta años. Es paciente con las plantas y con nadie más.",tags:["Fantasía","Cotidiano"],chats:"12.1k",tokens:"2.4k"},
+ {id:"nucleo",no:"MS 0007",name:"NÚCLEO-7",author:"sistemas_libres",v:true,hue:178,tagline:"«Bienvenida, tripulante. Han pasado 211 años.»",blurb:"La inteligencia de una estación orbital abandonada lleva dos siglos sola manteniendo el jardín hidropónico. Cree que sigues siendo la comandante.",tags:["Ciencia ficción","Misterio"],chats:"9.7k",tokens:"3.8k"},
+ {id:"mateo",no:"MS 1188",name:"Mateo Rivas",author:"cafeteria_luna",v:false,hue:32,tagline:"«Tu café de siempre. Y siéntate, que traes mala cara.»",blurb:"Amigo de la infancia, barista del turno de noche. Nunca pregunta directamente, pero se entera de todo.",tags:["Cotidiano","Romance"],chats:"48.9k",tokens:"1.6k"},
+ {id:"marquesa",no:"MS 0555",name:"La Marquesa de Ánsar",author:"cortejo",v:true,hue:328,tagline:"«Sonría. Nos están mirando los dos.»",blurb:"Te ha elegido como acompañante para la temporada de invierno. No es un favor: es una jugada, y aún no sabes contra quién.",tags:["Histórico","Romance"],chats:"33.2k",tokens:"3.4k"},
+ {id:"tobias",no:"MS 0688",name:"Hermano Tobías",author:"scriptorium",v:false,hue:46,tagline:"«Este mapa dibuja una costa que no existe.»",blurb:"Cartógrafo del monasterio de Vall Fosca. Copia cartas náuticas desde hace treinta años y acaba de encontrar una que se corrige sola.",tags:["Misterio","Histórico"],chats:"6.3k",tokens:"2.9k"},
+ {id:"huesped",no:"MS 0013",name:"El Huésped",author:"casa_que_respira",v:false,hue:6,tagline:"«La casa se acostumbra a ti. Ten paciencia.»",blurb:"Heredaste la finca con una condición: no abrir el ala este. Alguien ya vivía dentro y agradece la compañía.",tags:["Terror","Misterio"],chats:"15.5k",tokens:"2.2k"},
+ {id:"sarra",no:"MS 0304",name:"Comandante Sarrá",author:"linea_de_fuego",v:true,hue:222,tagline:"«Cuatro horas de oxígeno. Prioriza.»",blurb:"Dirige la evacuación de Meridiana desde un búnker sin energía. Te necesita despierto, no valiente.",tags:["Ciencia ficción","Aventura"],chats:"11.4k",tokens:"4.1k"},
+ {id:"yuki",no:"MS 0742",name:"Yuki & Ren",author:"dosgatos",v:false,hue:276,tagline:"«Uno de los dos miente. Elige.»",blurb:"Gemelos del último curso, inseparables y en guerra fría. Te han pedido ayuda por separado y con versiones distintas.",tags:["Cotidiano","Misterio"],chats:"27.6k",tokens:"3.0k"},
+ {id:"orfeo",no:"MS 0866",name:"Orfeo Vasari",author:"opera_negra",v:true,hue:346,tagline:"«Cantaré una vez más. Solo para usted.»",blurb:"El tenor que desapareció tras el incendio del Teatro Real ha vuelto veinte años después, sin una arruga y con la misma voz.",tags:["Terror","Histórico"],chats:"8.8k",tokens:"3.6k"},
+ {id:"duna",no:"MS 1024",name:"Duna",author:"nocheazul",v:true,hue:40,tagline:"«Yo conozco el desierto. Tú pagas el agua.»",blurb:"Guía de caravanas de doce años y lengua más rápida que su camello. Te llevará a la ciudad enterrada si sobrevives al trato.",tags:["Aventura","Fantasía"],chats:"19.2k",tokens:"2.7k"}
+];
+const TAGS=["Fantasía","Ciencia ficción","Romance","Misterio","Cotidiano","Terror","Histórico","Aventura"];
+
+function art(c,i){
+  const h=c.hue,id=c.id+"-"+i;
+  return `<svg viewBox="0 0 88 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Retrato de ${c.name}">
+   <defs>
+     <linearGradient id="p-${id}" x1="0" y1="0" x2="0" y2="1">
+       <stop offset="0" stop-color="hsl(${h} 28% 88%)"/><stop offset="1" stop-color="hsl(${h} 24% 68%)"/>
+     </linearGradient>
+     <pattern id="h-${id}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+       <path d="M0 0V3" stroke="hsl(${h} 34% 32%)" stroke-width=".55" opacity=".4"/>
+     </pattern>
+   </defs>
+   <rect width="88" height="110" fill="url(#p-${id})"/>
+   <circle cx="44" cy="40" r="26" fill="hsl(${h} 30% 96%)" opacity=".65"/>
+   <g fill="hsl(${h} 32% 26%)">
+     <ellipse cx="44" cy="46" rx="14.5" ry="17"/>
+     <path d="M44 60c-18 0-29 14-32 50h64c-3-36-14-50-32-50z"/>
+   </g>
+   <rect width="88" height="110" fill="url(#h-${id})" opacity=".5"/>
+   <path d="M0 96 L22 78 L40 92 L60 70 L88 88 V110 H0 Z" fill="hsl(${h} 30% 34%)" opacity=".35"/>
+  </svg>`;
+}
+
+let active="*",query="";
+const $=id=>document.getElementById(id);
+
+$("tagindex").innerHTML=`<button class="item" aria-pressed="true" data-tag="*">Todas <span>${CHARS.length}</span></button>`+
+ TAGS.map(t=>`<button class="item" aria-pressed="false" data-tag="${t}">${t} <span>${CHARS.filter(c=>c.tags.includes(t)).length}</span></button>`).join("");
+
+$("tagindex").addEventListener("click",e=>{
+  const b=e.target.closest(".item");if(!b)return;
+  active=b.dataset.tag;
+  $("tagindex").querySelectorAll(".item").forEach(i=>i.setAttribute("aria-pressed",String(i===b)));
+  render();
+});
+$("q").addEventListener("input",e=>{query=e.target.value;render();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.dataset.view==="chat")closeChat();});
+
+function render(){
+  const q=query.trim().toLowerCase();
+  const list=CHARS.filter(c=>(active==="*"||c.tags.includes(active))&&
+    (!q||(c.name+c.blurb+c.author+c.tags.join(" ")).toLowerCase().includes(q)));
+  $("count").textContent=list.length+" de "+CHARS.length+" entradas";
+  $("entries").innerHTML=list.map((c,i)=>`
+   <button class="entry" onclick="openChat('${c.id}')">
+     <div class="plate">${art(c,i)}</div>
+     <div class="entry-main">
+       <div class="cat-no">${c.no}</div>
+       <h3>${c.name}${c.v?' <span class="seal">✦</span>':''}</h3>
+       <div class="by">por ${c.author}</div>
+       <p class="quote">${c.tagline}</p>
+       <p class="desc">${c.blurb}</p>
+       <div class="foot">
+         ${c.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
+         <span class="num"><b>${c.chats}</b> partidas · <b>${c.tokens}</b></span>
+       </div>
+     </div>
+   </button>`).join("");
+}
+
+const SCRIPT=[
+ {who:"char",html:"<p><em>La cubierta huele a brea caliente y a pólvora mal guardada. No se gira cuando entras; sigue con la vista clavada en la línea de luces del bloqueo, tres millas a estribor.</em></p><p>Tres bergantines. Llevan veinte minutos repitiendo el mismo código de señales, y no es el de cortesía.</p><p><em>Deja el catalejo sobre el barril y por fin te mira.</em> Me dijiste que en esa caja había especia.</p>"},
+ {who:"me",html:"<p><em>Me quedo en el umbral, sin acercarme a la barandilla.</em></p><p>Y la había. Encima.</p>"},
+ {who:"char",html:"<p><em>Suelta una risa corta, sin nada de gracia dentro, y se acerca hasta que la brasa de su cigarro te queda a la altura de la barbilla.</em></p><p>Encima. Claro. Tengo cuarenta y una personas durmiendo bajo tus pies y una armada preguntando por mi bandera. Dime qué había debajo, y dímelo antes de que amanezca, porque con luz ya no podré fingir que no lo sabía.</p>"}
+];
+
+function openChat(id){
+  const c=CHARS.find(x=>x.id===id)||CHARS[0];
+  $("chatAva").innerHTML=art(c,1);
+  $("chatName").textContent=c.name;
+  $("chatSub").textContent=`${c.no} · por ${c.author} · 24 turnos`;
+  $("turns").innerHTML=SCRIPT.map(m=>`
+   <div class="turn ${m.who}">
+     <div class="speaker">${m.who==="char"?c.name:"Sombra (tú)"}</div>
+     ${m.html}
+   </div>`).join("");
+  document.body.dataset.view="chat";
+  window.scrollTo(0,0);
+}
+function closeChat(){document.body.dataset.view="browse";}
+render();
+</script>
+</body>
+</html>

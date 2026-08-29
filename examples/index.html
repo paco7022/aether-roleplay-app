@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuatro frontales para Aether</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap">
+<style>
+:root{
+  --bg:#12130f; --card:#191a15; --line:#2a2c24; --line-2:#3a3d31;
+  --fg:#eceadf; --fg-2:#a5a698; --fg-3:#75776a; --accent:#c6d94a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Archivo,system-ui,sans-serif;font-size:15.5px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:64px 26px 90px}
+header{border-bottom:1px solid var(--line);padding-bottom:34px;margin-bottom:8px}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:600}
+h1 em{font-family:Newsreader,serif;font-style:italic;font-weight:300;color:var(--accent)}
+header p{margin:0;color:var(--fg-2);max-width:62ch}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:26px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line)}
+.num{font-family:Newsreader,serif;font-size:34px;color:var(--fg-3);line-height:1}
+.item h2{margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.item h2 a:hover{color:var(--accent)}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3);margin-bottom:8px}
+.item p{margin:0 0 14px;color:var(--fg-2);max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--fg-3)}
+.sw{display:flex;gap:5px;align-items:center}
+.sw i{width:15px;height:15px;border-radius:3px;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.open{border:1px solid var(--line-2);border-radius:6px;padding:9px 16px;font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.open:hover{background:var(--accent);border-color:var(--accent);color:#12130f}
+footer{margin-top:40px;color:var(--fg-3);font-size:13.5px}
+@media (max-width:720px){.item{grid-template-columns:1fr;gap:10px}.num{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Aether · exploración de frontend</div>
+    <h1>Cuatro maneras distintas de <em>presentar</em> el mismo catálogo de personajes.</h1>
+    <p>Mismo contenido, misma arquitectura de pantallas (catálogo + ficha + chat), cuatro identidades visuales sin nada en común. Cada archivo es autónomo: se abre en el navegador sin instalar nada y trae búsqueda, filtros y una escena de ejemplo funcionando.</p>
+  </header>
+
+  <div class="item">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker">Cine · oscuro · latón</div>
+      <h2><a href="./01-nocturno.html">Nocturno</a></h2>
+      <p>Cartelera de cine. Retratos verticales 3:4, tipografía condensada, latón sobre tinta verdosa y una barra lateral de iconos. La ficha se lee como el cartel de una película; el chat, como un guion con acotaciones.</p>
+      <div class="meta">
+        <span class="sw"><i style="background:#0d1012"></i><i style="background:#171d21"></i><i style="background:#c9963f"></i><i style="background:#4fb08a"></i></span>
+        <span>Archivo + Newsreader + IBM Plex Mono</span>
+        <span>Rejilla de carteles</span>
+      </div>
+    </div>
+    <a class="open" href="./01-nocturno.html">Abrir →</a>
+  </div>
+
+  <div class="item">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker">Cristal · aurora · violeta</div>
+      <h2><a href="./02-aurora.html">Aurora</a></h2>
+      <p>Lo más cercano a lo que ya conoces, pero acabado: fondos de aurora en movimiento, paneles de cristal, esquinas muy redondeadas y fichas horizontales que caben más por pantalla. Barra lateral fija, fila de «continuar» y burbujas de chat.</p>
+      <div class="meta">
+        <span class="sw"><i style="background:#0a0716"></i><i style="background:#1a1330"></i><i style="background:#c07bff"></i><i style="background:#5ce0d8"></i></span>
+        <span>Sora + Manrope</span>
+        <span>Fichas horizontales</span>
+      </div>
+    </div>
+    <a class="open" href="./02-aurora.html">Abrir →</a>
+  </div>
+
+  <div class="item">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker">Consola · fósforo · denso</div>
+      <h2><a href="./03-terminal.html">Terminal</a></h2>
+      <p>Para quien quiere ver los datos. Monoespaciada, rejilla de un píxel, verde fósforo y magenta, filtros con casillas, vista de índice tipo tabla y barra de estado. El chat se lee como un registro de sesión con tokens y semilla a la vista.</p>
+      <div class="meta">
+        <span class="sw"><i style="background:#07100c"></i><i style="background:#122a1d"></i><i style="background:#57f28d"></i><i style="background:#ff3f96"></i></span>
+        <span>Chakra Petch + JetBrains Mono</span>
+        <span>Fichas + índice</span>
+      </div>
+    </div>
+    <a class="open" href="./03-terminal.html">Abrir →</a>
+  </div>
+
+  <div class="item">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker">Papel · tinta · editorial</div>
+      <h2><a href="./04-biblioteca.html">Biblioteca</a></h2>
+      <p>La apuesta contraria: fondo claro, serif de titulares, azul ultramar y rojo de sello. El catálogo es un fichero bibliográfico y la partida se lee como un capítulo de novela, con las acotaciones en cursiva y tus turnos en el margen.</p>
+      <div class="meta">
+        <span class="sw"><i style="background:#eceae4"></i><i style="background:#f8f7f4"></i><i style="background:#1f34a8"></i><i style="background:#a3251b"></i></span>
+        <span>Instrument Serif + Newsreader + Karla</span>
+        <span>Fichero editorial</span>
+      </div>
+    </div>
+    <a class="open" href="./04-biblioteca.html">Abrir →</a>
+  </div>
+
+  <footer>Todos los personajes, textos y cifras son inventados para la maqueta. Los retratos se generan con SVG en el propio navegador: no hay imágenes externas ni dependencias.</footer>
+</div>
+</body>
+</html>

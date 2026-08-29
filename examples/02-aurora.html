@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --void:#0a0716; --deep:#0f0b22; --surface:rgba(255,255,255,.055); --surface-2:rgba(255,255,255,.09);
+  --edge:rgba(255,255,255,.11); --edge-2:rgba(255,255,255,.18);
+  --text:#efeaff; --muted:#a79dc6; --dim:#7c739b;
+  --orchid:#c07bff; --cyan:#5ce0d8; --blush:#ff86b8; --lime:#a8f07a;
+  --r:22px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--void); color:var(--text);
+  font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+.aurora{position:fixed;inset:-20vmax;z-index:0;pointer-events:none;filter:blur(90px);opacity:.75}
+.aurora i{position:absolute;display:block;border-radius:50%}
+.aurora i:nth-child(1){width:44vmax;height:44vmax;left:2%;top:-6%;background:radial-gradient(circle,#7b32d6,transparent 62%);animation:drift1 34s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:38vmax;height:38vmax;right:4%;top:6%;background:radial-gradient(circle,#1f7fa8,transparent 62%);animation:drift2 28s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:34vmax;height:34vmax;left:34%;bottom:-14%;background:radial-gradient(circle,#c02f7a,transparent 62%);animation:drift3 40s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate3d(9vmax,6vmax,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-8vmax,10vmax,0) scale(1.1)}}
+@keyframes drift3{to{transform:translate3d(6vmax,-8vmax,0) scale(1.18)}}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;letter-spacing:-.02em;margin:0}
+
+.glass{background:var(--surface);border:1px solid var(--edge);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3)}
+
+.app{position:relative;z-index:1;display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;padding:20px;min-height:100vh;max-width:1560px;margin:0 auto}
+
+/* sidebar */
+.side{position:sticky;top:20px;height:calc(100vh - 40px);border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;gap:26px;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:0 6px}
+.brand .orb{width:34px;height:34px;border-radius:12px;background:conic-gradient(from 210deg,var(--orchid),var(--cyan),var(--blush),var(--orchid));box-shadow:0 0 24px -4px var(--orchid)}
+.brand b{font-family:Sora,sans-serif;font-size:18px;font-weight:700;letter-spacing:-.03em}
+.navgroup{display:flex;flex-direction:column;gap:3px}
+.navgroup .label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:0 10px 8px}
+.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:13px;color:var(--muted);font-weight:500;transition:.18s;width:100%;text-align:left}
+.nav:hover{background:var(--surface-2);color:var(--text)}
+.nav[aria-current="true"]{background:linear-gradient(100deg,rgba(192,123,255,.28),rgba(92,224,216,.14));color:#fff;box-shadow:inset 0 0 0 1px var(--edge-2)}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav .n{margin-left:auto;font-size:12px;color:var(--dim)}
+.side .promo{margin-top:auto;border-radius:18px;padding:16px;background:linear-gradient(150deg,rgba(192,123,255,.22),rgba(92,224,216,.1));border:1px solid var(--edge)}
+.side .promo h3{font-size:15px;margin-bottom:6px}
+.side .promo p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.cta{display:inline-block;border-radius:12px;padding:9px 15px;font-weight:600;font-size:13.5px;background:linear-gradient(100deg,var(--orchid),#8d5bff);color:#12071f;box-shadow:0 10px 26px -12px var(--orchid)}
+.cta:hover{filter:brightness(1.08)}
+
+/* topbar */
+.content{display:flex;flex-direction:column;gap:20px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;border-radius:20px;padding:12px 14px}
+.searchbox{flex:1;display:flex;align-items:center;gap:11px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:14px;padding:10px 14px}
+.searchbox:focus-within{border-color:rgba(192,123,255,.6);box-shadow:0 0 0 4px rgba(192,123,255,.13)}
+.searchbox svg{width:17px;height:17px;stroke:var(--dim);fill:none;stroke-width:1.8}
+.searchbox input{flex:1;background:none;border:0;outline:none;color:var(--text);font:inherit}
+.searchbox input::placeholder{color:var(--dim)}
+.ghost{border:1px solid var(--edge);border-radius:13px;padding:9px 16px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.ghost:hover{color:var(--text);border-color:var(--edge-2)}
+.avatar-chip{width:38px;height:38px;border-radius:13px;background:conic-gradient(from 40deg,#5ce0d8,#c07bff,#ff86b8,#5ce0d8);display:grid;place-items:center;font-weight:700;color:#12071f;font-size:13px}
+
+/* hero */
+.hero{border-radius:26px;padding:32px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 88% 0%,rgba(92,224,216,.16),transparent 70%);pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.hero .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.hero h1{font-size:clamp(26px,3vw,38px);line-height:1.12;margin-bottom:10px;text-wrap:balance;font-weight:600}
+.hero p{margin:0;color:var(--muted);max-width:58ch}
+.hero-actions{display:flex;gap:10px;margin-top:20px}
+.numbers{display:flex;gap:26px}
+.numbers div b{display:block;font-family:Sora,sans-serif;font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.numbers div span{font-size:12px;color:var(--dim)}
+
+/* continue row */
+.rowhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px}
+.rowhead h2{font-size:17px;font-weight:600}
+.rowhead a{font-size:13px;color:var(--muted)}
+.rowhead a:hover{color:var(--orchid)}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:2px 4px 10px;scrollbar-width:thin}
+.recent{flex:0 0 auto;display:flex;align-items:center;gap:12px;border-radius:18px;padding:10px 16px 10px 10px;min-width:250px;transition:.2s}
+.recent:hover{background:var(--surface-2);transform:translateY(-2px)}
+.recent .av{width:44px;height:44px;border-radius:14px;overflow:hidden;flex:0 0 auto}
+.recent .av svg{width:100%;height:100%;display:block}
+.recent b{display:block;font-size:14px;font-weight:600}
+.recent span{font-size:12.5px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+
+/* filters */
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:0 4px}
+.chip{border:1px solid var(--edge);border-radius:99px;padding:8px 16px;font-size:13.5px;font-weight:500;color:var(--muted);background:var(--surface);transition:.18s}
+.chip:hover{color:var(--text);border-color:var(--edge-2)}
+.chip[aria-pressed="true"]{background:linear-gradient(100deg,var(--orchid),#7f57ff);border-color:transparent;color:#140a22;font-weight:700;box-shadow:0 10px 24px -14px var(--orchid)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{
+  text-align:left;border-radius:var(--r);padding:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1),background .25s,border-color .25s;
+  background:var(--surface);border:1px solid var(--edge);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
+}
+.card:hover{transform:translateY(-3px);background:var(--surface-2);border-color:var(--edge-2)}
+.portrait{position:relative;width:96px;height:118px;border-radius:16px;overflow:hidden}
+.portrait svg{width:100%;height:100%;display:block}
+.portrait .online{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;background:rgba(10,7,22,.7);backdrop-filter:blur(6px);border-radius:99px;padding:3px 8px 3px 6px;color:var(--lime)}
+.portrait .online i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.card-main{min-width:0;display:flex;flex-direction:column;gap:7px}
+.card-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card-top h3{font-size:16.5px;font-weight:600}
+.verified{color:var(--cyan);font-size:12px}
+.author{font-size:12.5px;color:var(--dim)}
+.quote{margin:0;font-size:13.5px;color:var(--orchid);font-weight:600}
+.desc{margin:0;font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.metatags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.mt{font-size:11.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.06);border-radius:8px;padding:3px 9px}
+.stats{display:flex;gap:14px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;padding-top:9px;border-top:1px solid rgba(255,255,255,.07)}
+.stats span{display:flex;align-items:center;gap:5px}
+.stats svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* chat */
+.chatview{display:none}
+body[data-view="chat"] .content{height:calc(100vh - 40px)}
+body[data-view="chat"] .chatview{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;flex:1;min-height:0}
+body[data-view="chat"] .browse{display:none}
+.thread{border-radius:26px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.thread-head{display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid var(--edge)}
+.back{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);color:var(--muted)}
+.back:hover{color:var(--text)}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.thread-head .av{width:40px;height:40px;border-radius:14px;overflow:hidden}
+.thread-head .av svg{width:100%;height:100%}
+.thread-head h2{font-size:15.5px;font-weight:600}
+.thread-head .sub{font-size:12.5px;color:var(--dim)}
+.thread-head .pill{margin-left:auto;font-size:12px;font-weight:600;color:var(--cyan);border:1px solid rgba(92,224,216,.35);border-radius:99px;padding:5px 12px}
+.stream{flex:1;overflow-y:auto;padding:24px 22px;display:flex;flex-direction:column;gap:16px}
+.line{display:flex;width:100%}
+.line.me{justify-content:flex-end}
+.b{max-width:66ch;border-radius:20px;padding:14px 18px;font-size:14.5px;line-height:1.62}
+.b p{margin:0 0 10px}.b p:last-child{margin:0}
+.b em{color:#cbbfe8;font-style:italic}
+.b.char{background:var(--surface-2);border:1px solid var(--edge);border-bottom-left-radius:7px}
+.b.me{background:linear-gradient(120deg,rgba(192,123,255,.4),rgba(127,87,255,.3));border:1px solid rgba(192,123,255,.35);border-bottom-right-radius:7px}
+.whom{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.typing{display:flex;gap:5px;align-items:center;color:var(--dim);font-size:12.5px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--orchid);animation:blink 1.3s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.composer{padding:14px 18px 18px;border-top:1px solid var(--edge)}
+.cbox{display:flex;gap:12px;align-items:flex-end;background:rgba(0,0,0,.3);border:1px solid var(--edge);border-radius:18px;padding:12px 14px}
+.cbox:focus-within{border-color:rgba(192,123,255,.55)}
+.cbox textarea{flex:1;background:none;border:0;outline:none;resize:none;color:var(--text);font:inherit;min-height:46px;max-height:150px}
+.cbox textarea::placeholder{color:var(--dim)}
+.sendbtn{border-radius:14px;padding:11px 18px;font-weight:700;background:linear-gradient(100deg,var(--orchid),#7f57ff);color:#140a22;box-shadow:0 12px 26px -14px var(--orchid)}
+.side-chat{border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:20px;overflow-y:auto}
+.side-chat h3{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.side-chat .box{border-radius:16px;padding:14px;background:rgba(255,255,255,.05);border:1px solid var(--edge);font-size:13.5px;color:var(--muted)}
+.side-chat .box b{color:var(--text)}
+.ring{position:relative;width:96px;height:96px;margin:4px auto 0}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:600;font-size:19px}
+.slider{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted)}
+.track{height:6px;border-radius:99px;background:rgba(255,255,255,.1);position:relative}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--orchid))}
+.track b{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+
+@media (max-width:1180px){
+  .app{grid-template-columns:1fr}
+  .side{position:relative;height:auto;top:0;flex-direction:row;align-items:center;gap:14px;overflow-x:auto}
+  .side .navgroup{flex-direction:row}.side .navgroup .label,.side .promo{display:none}
+  body[data-view="chat"] .chatview{grid-template-columns:1fr}
+  .side-chat{display:none}
+}
+@media (max-width:640px){
+  .app{padding:12px;gap:14px}
+  .hero{grid-template-columns:1fr;padding:24px}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:1180px){
+  .side{min-width:0}
+  .side .navgroup{min-width:0}
+}
+@media (max-width:640px){
+  .topbar{flex-wrap:wrap}
+  .searchbox{flex:1 0 100%;order:3}
+  .aurora{inset:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="browse">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="app">
+  <aside class="side glass">
+    <div class="brand"><span class="orb"></span><b>Aether</b></div>
+    <div class="navgroup">
+      <span class="label">Descubrir</span>
+      <button class="nav" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Para ti</button>
+      <button class="nav"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6 6.5.6-5 4.3 1.6 6.4L12 17l-5.6 3.3L8 13.9 3 9.6 9.5 9z"/></svg> Tendencias <span class="n">128</span></button>
+      <button class="nav"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Nuevos</button>
+    </div>
+    <div class="navgroup">
+      <span class="label">Tu espacio</span>
+      <button class="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg> Chats <span class="n">7</span></button>
+      <button class="nav"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg> Guardados</button>
+      <button class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg> Mis personajes</button>
+      <button class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2"/></svg> Ajustes</button>
+    </div>
+    <div class="promo">
+      <h3>Crea tu elenco</h3>
+      <p>Ficha, voz, memoria y primer mensaje en menos de cinco minutos.</p>
+      <a class="cta" href="#">Empezar</a>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar glass">
+      <label class="searchbox">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="¿Con quién quieres hablar hoy?" aria-label="Buscar personajes">
+      </label>
+      <button class="ghost">Entrar</button>
+      <div class="avatar-chip">PA</div>
+    </header>
+
+    <div class="browse">
+      <section class="hero glass">
+        <div>
+          <div class="kicker"><span class="dot"></span> 41 920 escenas activas</div>
+          <h1>Historias que siguen respirando cuando cierras la app.</h1>
+          <p>Retoma cualquier escena donde la dejaste. Tus personajes recuerdan lo que dijiste, lo que callaste y lo que prometiste.</p>
+          <div class="hero-actions">
+            <a class="cta" href="#">Continuar la última escena</a>
+            <button class="ghost">Explorar el catálogo</button>
+          </div>
+        </div>
+        <div class="numbers">
+          <div><b>2.5M</b><span>personajes</span></div>
+          <div><b>18</b><span>idiomas</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="rowhead"><h2>Continuar</h2><a href="#">Ver todos los chats →</a></div>
+        <div class="rail" id="rail"></div>
+      </section>
+
+      <section>
+        <div class="rowhead"><h2>Explorar</h2><a href="#" id="count"></a></div>
+        <div class="chips" id="chips">
+          <button class="chip" aria-pressed="true" data-tag="*">Todo</button>
+          <button class="chip" data-tag="Fantasía">Fantasía</button>
+          <button class="chip" data-tag="Ciencia ficción">Ciencia ficción</button>
+          <button class="chip" data-tag="Romance">Romance</button>
+          <button class="chip" data-tag="Misterio">Misterio</button>
+          <button class="chip" data-tag="Cotidiano">Cotidiano</button>
+          <button class="chip" data-tag="Terror">Terror</button>
+          <button class="chip" data-tag="Histórico">Histórico</button>
+        </div>
+      </section>
+
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="chatview">
+      <section class="thread glass">
+        <header class="thread-head">
+          <button class="back" onclick="closeChat()" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="av" id="chatAva"></div>
+          <div>
+            <h2 id="chatName"></h2>
+            <div class="sub" id="chatSub"></div>
+          </div>
+          <span class="pill">Escena 3</span>
+        </header>
+        <div class="stream" id="stream"></div>
+        <div class="composer">
+          <div class="cbox">
+            <textarea placeholder="Responde, o *describe lo que haces*…" aria-label="Tu mensaje"></textarea>
+            <button class="sendbtn">Enviar</button>
+          </div>
+        </div>
+      </section>
+      <aside class="side-chat glass">
+        <div>
+          <h3>Memoria</h3>
+          <div class="ring">
+            <svg width="96" height="96" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/>
+              <circle cx="48" cy="48" r="40" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="95"/>
+              <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ce0d8"/><stop offset="1" stop-color="#c07bff"/></linearGradient></defs>
+            </svg>
+            <div class="val">62%</div>
+          </div>
+          <p style="text-align:center;font-size:12.5px;color:var(--dim);margin:8px 0 0">4 980 de 8 000 tokens</p>
+        </div>
+        <div>
+          <h3>Tu papel</h3>
+          <div class="box"><b>Sombra</b> — contrabandista sin barco, con una deuda que ya no puedes pagar.</div>
+        </div>
+        <div>
+          <h3>Temperatura</h3>
+          <div class="slider">
+            <div class="track"><i style="width:58%"></i><b style="left:58%"></b></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--dim)"><span>Fiel a la ficha</span><span>Improvisa</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Notas</h3>
+          <div class="box">La tripulación no sabe lo del cargamento. Valeria te debe un favor de Puerto Sal.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script>
+const CHARS=[
+ {id:"valeria",name:"Valeria Ítaca",author:"nocheazul",v:true,hue:282,tagline:"«El cargamento no era tuyo. Dime de quién.»",blurb:"Capitana de la Nao Errante. Te sacó del agua por lástima y ahora la flota imperial la persigue por tu culpa.",tags:["Aventura","Fantasía","OC"],chats:"37.4k",tokens:"3.1k",live:true},
+ {id:"kael",name:"Kael Ordóñez",author:"vidrio_roto",v:true,hue:196,tagline:"«En Nueva Cádiz nadie muere de accidente.»",blurb:"Detective suspendido, tres pisos de expedientes y una prótesis que falla cuando llueve. El caso que le quitaron llama a tu puerta.",tags:["Misterio","Ciencia ficción","Noir"],chats:"21.8k",tokens:"4.4k"},
+ {id:"isolde",name:"Isolde de Brañagal",author:"tejedora",v:false,hue:146,tagline:"«Toca esa planta y te quedas sin dedo.»",blurb:"La herbolaria del bosque acepta un aprendiz por primera vez en cuarenta años. Paciente con las plantas, con nadie más.",tags:["Fantasía","Cotidiano","Mentora"],chats:"12.1k",tokens:"2.4k"},
+ {id:"nucleo",name:"NÚCLEO-7",author:"sistemas_libres",v:true,hue:172,tagline:"«Bienvenida, tripulante. Han pasado 211 años.»",blurb:"La inteligencia de una estación abandonada lleva dos siglos cuidando el jardín hidropónico. Cree que sigues siendo la comandante.",tags:["Ciencia ficción","Misterio","IA"],chats:"9.7k",tokens:"3.8k",live:true},
+ {id:"mateo",name:"Mateo Rivas",author:"cafeteria_luna",v:false,hue:26,tagline:"«Tu café de siempre. Y siéntate, que traes mala cara.»",blurb:"Amigo de la infancia, barista del turno de noche. Nunca pregunta directamente, pero se entera de todo.",tags:["Cotidiano","Romance","Fluff"],chats:"48.9k",tokens:"1.6k"},
+ {id:"marquesa",name:"La Marquesa de Ánsar",author:"cortejo",v:true,hue:330,tagline:"«Sonría. Nos están mirando los dos.»",blurb:"Te ha elegido como acompañante para la temporada de invierno. No es un favor: es una jugada.",tags:["Histórico","Romance","Intriga"],chats:"33.2k",tokens:"3.4k"},
+ {id:"tobias",name:"Hermano Tobías",author:"scriptorium",v:false,hue:44,tagline:"«Este mapa dibuja una costa que no existe.»",blurb:"Cartógrafo de Vall Fosca. Copia cartas náuticas desde hace treinta años y acaba de encontrar una que se corrige sola.",tags:["Misterio","Histórico","Lento"],chats:"6.3k",tokens:"2.9k"},
+ {id:"huesped",name:"El Huésped",author:"casa_que_respira",v:false,hue:356,tagline:"«La casa se acostumbra a ti. Ten paciencia.»",blurb:"Heredaste la finca con una condición: no abrir el ala este. Alguien ya vivía dentro y agradece la compañía.",tags:["Terror","Misterio","Gótico"],chats:"15.5k",tokens:"2.2k"},
+ {id:"sarra",name:"Comandante Sarrá",author:"linea_de_fuego",v:true,hue:212,tagline:"«Cuatro horas de oxígeno. Prioriza.»",blurb:"Dirige la evacuación de Meridiana desde un búnker sin energía. Te necesita despierto, no valiente.",tags:["Ciencia ficción","Aventura","Táctico"],chats:"11.4k",tokens:"4.1k"},
+ {id:"yuki",name:"Yuki & Ren",author:"dosgatos",v:false,hue:262,tagline:"«Uno de los dos miente. Elige.»",blurb:"Gemelos del último curso, inseparables y en guerra fría. Te han pedido ayuda por separado y con versiones distintas.",tags:["Cotidiano","Misterio","Múltiple"],chats:"27.6k",tokens:"3.0k"},
+ {id:"orfeo",name:"Orfeo Vasari",author:"opera_negra",v:true,hue:348,tagline:"«Cantaré una vez más. Solo para usted.»",blurb:"El tenor que desapareció tras el incendio del Teatro Real ha vuelto veinte años después, sin una arruga y con la misma voz.",tags:["Terror","Histórico","Romance"],chats:"8.8k",tokens:"3.6k"},
+ {id:"duna",name:"Duna",author:"nocheazul",v:true,hue:52,tagline:"«Yo conozco el desierto. Tú pagas el agua.»",blurb:"Guía de caravanas de doce años y lengua más rápida que su camello. Te llevará a la ciudad enterrada si sobrevives al trato.",tags:["Aventura","Fantasía","Cotidiano"],chats:"19.2k",tokens:"2.7k"}
+];
+
+function art(c,i){
+  const h=c.hue,h2=(h+52)%360,id=c.id+"-"+i;
+  return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Retrato de ${c.name}">
+   <defs>
+     <linearGradient id="bg-${id}" x1="0" y1="0" x2=".8" y2="1">
+       <stop offset="0" stop-color="hsl(${h} 62% 42%)"/><stop offset="1" stop-color="hsl(${h2} 58% 22%)"/>
+     </linearGradient>
+     <radialGradient id="halo-${id}" cx="50%" cy="34%" r="46%">
+       <stop offset="0" stop-color="hsl(${h2} 90% 78%)" stop-opacity=".7"/><stop offset="1" stop-color="hsl(${h2} 90% 78%)" stop-opacity="0"/>
+     </radialGradient>
+   </defs>
+   <rect width="200" height="240" fill="url(#bg-${id})"/>
+   <rect width="200" height="240" fill="url(#halo-${id})"/>
+   <circle cx="100" cy="86" r="52" fill="hsl(${h2} 92% 80%)" opacity=".2"/>
+   <g fill="hsl(${h} 46% 9%)" opacity=".88">
+     <ellipse cx="100" cy="104" rx="30" ry="35"/>
+     <path d="M100 134c-38 0-62 30-68 106h136c-6-76-30-106-68-106z"/>
+   </g>
+   <path d="M70 100c0-26 13-42 30-42s30 16 30 42c-2-14-13-21-30-21s-28 7-30 21z" fill="hsl(${h} 50% 6%)" opacity=".9"/>
+   <circle cx="100" cy="104" r="44" fill="none" stroke="hsl(${h2} 95% 85%)" stroke-width="1.2" opacity=".35"/>
+  </svg>`;
+}
+
+let active="*",query="";
+const grid=document.getElementById("grid");
+
+function render(){
+  const q=query.trim().toLowerCase();
+  const list=CHARS.filter(c=>(active==="*"||c.tags.includes(active)) &&
+    (!q||(c.name+c.blurb+c.tags.join(" ")+c.author).toLowerCase().includes(q)));
+  document.getElementById("count").textContent=list.length+" resultados";
+  grid.innerHTML=list.map((c,i)=>`
+   <button class="card" onclick="openChat('${c.id}')">
+     <div class="portrait">${art(c,i)}${c.live?'<span class="online"><i></i>en escena</span>':''}</div>
+     <div class="card-main">
+       <div class="card-top"><h3>${c.name}</h3>${c.v?'<span class="verified">✦</span>':''}<span class="author">@${c.author}</span></div>
+       <p class="quote">${c.tagline}</p>
+       <p class="desc">${c.blurb}</p>
+       <div class="metatags">${c.tags.map(t=>`<span class="mt">${t}</span>`).join("")}</div>
+       <div class="stats">
+         <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>${c.chats}</span>
+         <span><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"/></svg>${c.tokens}</span>
+       </div>
+     </div>
+   </button>`).join("");
+}
+
+document.getElementById("rail").innerHTML=CHARS.slice(0,5).map((c,i)=>`
+ <button class="recent glass" onclick="openChat('${c.id}')">
+   <div class="av">${art(c,i)}</div>
+   <div><b>${c.name}</b><span>${c.tagline.replace(/[«»]/g,"")}</span></div>
+ </button>`).join("");
+
+document.getElementById("chips").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  active=b.dataset.tag;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));
+  render();
+});
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value;render();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.dataset.view==="chat")closeChat();});
+
+const SCRIPT=[
+ {who:"char",html:"<p><em>La cubierta huele a brea caliente. Valeria no se gira cuando entras; sigue con la vista clavada en la línea de luces del bloqueo, tres millas a estribor.</em></p><p>Tres bergantines. Llevan veinte minutos repitiendo el mismo código de señales.</p>"},
+ {who:"me",html:"<p><em>Me quedo en el umbral, sin acercarme a la barandilla.</em> Puede que no vengan por nosotros.</p>"},
+ {who:"char",html:"<p><em>Suelta una risa corta, sin nada de gracia dentro, y se acerca hasta que la brasa de su cigarro te queda a la altura de la barbilla.</em></p><p>Tengo cuarenta y una personas durmiendo bajo tus pies. Dime qué había en esa caja antes de que amanezca, porque con luz ya no podré fingir que no lo sabía.</p>"}
+];
+
+function openChat(id){
+  const c=CHARS.find(x=>x.id===id)||CHARS[0];
+  document.getElementById("chatAva").innerHTML=art(c,1);
+  document.getElementById("chatName").textContent=c.name;
+  document.getElementById("chatSub").textContent="@"+c.author+" · 24 mensajes";
+  document.getElementById("stream").innerHTML=SCRIPT.map(m=>`
+    <div class="line ${m.who}"><div class="b ${m.who}">
+      <div class="whom">${m.who==="char"?c.name:"Tú · Sombra"}</div>${m.html}
+    </div></div>`).join("")+
+    '<div class="typing"><i></i><i></i><i></i> '+c.name+' está escribiendo…</div>';
+  document.body.dataset.view="chat";
+  window.scrollTo(0,0);
+}
+function closeChat(){document.body.dataset.view="browse";}
+render();
+</script>
+</body>
+</html>

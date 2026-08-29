@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#07100c; --bg-2:#0a1710; --panel:#0d1e15; --panel-2:#122a1d;
+  --line:#1c3a29; --line-hi:#2a5a3f;
+  --fg:#cfeeda; --fg-dim:#7ba98d; --fg-faint:#4d7360;
+  --phos:#57f28d; --magenta:#ff3f96; --amber:#f5c242; --ice:#63d9ff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13.5px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.22) 2px 4px);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:98;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.55));
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--phos);outline-offset:2px}
+h1,h2,h3{font-family:"Chakra Petch","JetBrains Mono",monospace;margin:0;letter-spacing:.01em}
+.dim{color:var(--fg-dim)}
+.hl{color:var(--phos)}
+
+/* ---- top bar ---- */
+.bar{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;
+  border-bottom:1px solid var(--line);background:var(--bg-2);padding:10px 18px;
+}
+.logo{display:flex;align-items:center;gap:9px;font-family:"Chakra Petch",monospace;font-weight:700;font-size:16px;letter-spacing:.06em}
+.logo .cursor{display:inline-block;width:9px;height:16px;background:var(--phos);animation:blink 1.15s steps(2,start) infinite}
+@keyframes blink{50%{opacity:0}}
+.cmd{flex:1;max-width:640px;display:flex;align-items:center;gap:9px;border:1px solid var(--line-hi);background:#08150f;padding:7px 11px}
+.cmd:focus-within{border-color:var(--phos);box-shadow:0 0 0 1px var(--phos),0 0 22px -8px var(--phos)}
+.cmd .prompt{color:var(--phos);font-weight:700}
+.cmd input{flex:1;background:none;border:0;outline:none;color:var(--fg);font:inherit}
+.cmd input::placeholder{color:var(--fg-faint)}
+.bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.key{border:1px solid var(--line-hi);padding:6px 12px;font-size:12.5px;color:var(--fg-dim);text-transform:uppercase;letter-spacing:.08em}
+.key:hover{color:var(--phos);border-color:var(--phos)}
+.key.solid{background:var(--phos);border-color:var(--phos);color:#04140b;font-weight:700}
+.key.solid:hover{background:#7cff9f}
+
+/* ---- layout ---- */
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 43px)}
+.results{padding-bottom:40px}
+.filters{border-right:1px solid var(--line);padding:18px 0 60px;position:sticky;top:43px;height:calc(100vh - 43px);overflow:auto}
+.fgroup{padding:0 16px 20px}
+.fgroup h3{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-faint);margin-bottom:10px;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.opt{display:flex;align-items:center;gap:9px;width:100%;padding:5px 6px;color:var(--fg-dim);transition:.12s}
+.opt:hover{color:var(--fg);background:var(--panel)}
+.opt .box{width:13px;height:13px;border:1px solid var(--line-hi);display:grid;place-items:center;font-size:10px;color:var(--bg);flex:0 0 auto}
+.opt[aria-pressed="true"]{color:var(--phos)}
+.opt[aria-pressed="true"] .box{background:var(--phos);border-color:var(--phos)}
+.opt .n{margin-left:auto;font-size:11.5px;color:var(--fg-faint)}
+.gauge{margin:0 16px;border:1px solid var(--line);padding:11px 12px;background:var(--panel)}
+.gauge .row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--fg-dim);margin-bottom:5px}
+.bars{display:flex;gap:2px}
+.bars i{flex:1;height:9px;background:var(--line-hi)}
+.bars i.on{background:var(--phos);box-shadow:0 0 8px -2px var(--phos)}
+
+.main{min-width:0;padding:0 0 60px}
+.banner{border-bottom:1px solid var(--line);padding:26px 24px;background:
+  linear-gradient(90deg,rgba(87,242,141,.07),transparent 60%),
+  repeating-linear-gradient(90deg,rgba(87,242,141,.05) 0 1px,transparent 1px 46px);}
+.banner h1{font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-.01em;line-height:1.15;margin-bottom:8px;text-wrap:balance}
+.banner h1 .mg{color:var(--magenta)}
+.banner p{margin:0;max-width:70ch;color:var(--fg-dim)}
+.banner .meta{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap;font-size:12px;color:var(--fg-faint)}
+.banner .meta b{color:var(--fg);font-weight:500}
+
+.toolrow{display:flex;align-items:center;gap:14px;padding:11px 24px;border-bottom:1px solid var(--line);background:var(--bg-2);position:sticky;top:43px;z-index:40}
+.toolrow .lbl{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-faint)}
+.seg{display:flex;border:1px solid var(--line-hi)}
+.seg button{padding:5px 13px;font-size:12px;color:var(--fg-dim);letter-spacing:.06em}
+.seg button[aria-pressed="true"]{background:var(--panel-2);color:var(--phos)}
+.toolrow .status{margin-left:auto;font-size:12px;color:var(--fg-faint);font-variant-numeric:tabular-nums}
+
+/* ---- results: grid ---- */
+.results{padding:20px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:0;display:flex;flex-direction:column;transition:background .15s}
+.card:hover{background:var(--panel)}
+.card .top{display:flex;gap:12px;padding:14px 14px 10px}
+.thumb{width:66px;height:82px;flex:0 0 auto;border:1px solid var(--line-hi);overflow:hidden;position:relative}
+.thumb svg{width:100%;height:100%;display:block}
+.card:hover .thumb{border-color:var(--phos)}
+.idline{font-size:11px;color:var(--fg-faint);letter-spacing:.06em;margin-bottom:3px}
+.card h3{font-size:15.5px;font-weight:600;line-height:1.2;margin-bottom:3px}
+.card:hover h3{color:var(--phos)}
+.by{font-size:11.5px;color:var(--ice)}
+.card .quote{padding:0 14px;color:var(--magenta);font-size:12.5px;margin:0 0 6px}
+.card .desc{padding:0 14px 12px;margin:0;color:var(--fg-dim);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .tags{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tg{font-size:11px;color:var(--fg-dim);border:1px solid var(--line);padding:1px 7px}
+.tg::before{content:"#";color:var(--fg-faint)}
+.card .foot{display:flex;gap:16px;border-top:1px dashed var(--line);padding:8px 14px;font-size:11.5px;color:var(--fg-faint);font-variant-numeric:tabular-nums}
+.card .foot .live{color:var(--phos)}
+
+/* ---- results: list ---- */
+.list{border:1px solid var(--line);display:none}
+body[data-mode="list"] .list{display:block}
+body[data-mode="list"] .grid{display:none}
+.lrow{display:grid;grid-template-columns:64px 44px minmax(0,1.1fr) minmax(0,1.4fr) 130px 92px 78px;gap:14px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);width:100%}
+.lrow:last-child{border-bottom:0}
+.lrow:hover{background:var(--panel)}
+.lhead{background:var(--panel-2);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-faint);position:sticky;top:87px}
+.lrow .th{width:36px;height:36px;border:1px solid var(--line-hi);overflow:hidden}
+.lrow .th svg{width:100%;height:100%;display:block}
+.lrow .nm{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow:hover .nm{color:var(--phos)}
+.lrow .ds{color:var(--fg-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.lrow .num{font-variant-numeric:tabular-nums;color:var(--fg-dim);font-size:12.5px}
+.lrow .idx{color:var(--fg-faint);font-size:12px}
+
+/* ---- chat ---- */
+.chat{display:none}
+body[data-view="chat"] .chat{display:grid;grid-template-columns:minmax(0,1fr) 300px;height:calc(100vh - 43px - 42px)}
+body[data-view="chat"] .browse{display:none}
+body[data-view="chat"] .filters{display:none}
+body[data-view="chat"] .wrap{grid-template-columns:1fr}
+.term{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}
+.term-head{display:flex;align-items:center;gap:12px;padding:9px 18px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.term-head .th{width:30px;height:30px;border:1px solid var(--line-hi);overflow:hidden}
+.term-head .th svg{width:100%;height:100%}
+.term-head b{font-family:"Chakra Petch",monospace;font-size:14.5px}
+.term-head .path{color:var(--fg-faint);font-size:12px}
+.log{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.entry{max-width:82ch}
+.entry .head{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.entry.char .head{color:var(--magenta)}
+.entry.me .head{color:var(--phos)}
+.entry .body{border-left:2px solid var(--line-hi);padding-left:14px}
+.entry.char .body{border-color:var(--magenta)}
+.entry.me .body{border-color:var(--phos)}
+.entry p{margin:0 0 9px;font-size:13.5px;line-height:1.7}
+.entry p:last-child{margin:0}
+.entry em{color:var(--fg-dim);font-style:normal}
+.entry em::before{content:"( "}.entry em::after{content:" )"}
+.sys{font-size:11.5px;color:var(--fg-faint);letter-spacing:.06em}
+.input{border-top:1px solid var(--line);padding:12px 22px 16px;background:var(--bg-2)}
+.inbox{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line-hi);padding:10px 12px;background:#08150f}
+.inbox:focus-within{border-color:var(--phos)}
+.inbox .prompt{color:var(--phos);font-weight:700;padding-top:2px}
+.inbox textarea{flex:1;background:none;border:0;outline:none;resize:none;color:var(--fg);font:inherit;min-height:42px;max-height:140px}
+.inbox textarea::placeholder{color:var(--fg-faint)}
+.inbox button{border:1px solid var(--phos);background:var(--phos);color:#04140b;font-weight:700;padding:6px 14px;font-size:12px;letter-spacing:.08em}
+.hints{display:flex;gap:18px;margin-top:8px;font-size:11.5px;color:var(--fg-faint);flex-wrap:wrap}
+.hints kbd{border:1px solid var(--line-hi);padding:0 5px;color:var(--fg-dim)}
+.panel{padding:16px;overflow-y:auto;background:var(--bg-2);display:flex;flex-direction:column;gap:18px}
+.panel h3{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-faint);border-bottom:1px dashed var(--line);padding-bottom:7px;margin-bottom:10px}
+.panel .kv{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-dim);padding:3px 0;font-variant-numeric:tabular-nums}
+.panel .kv b{color:var(--fg);font-weight:500}
+.panel p{margin:0;font-size:12.5px;color:var(--fg-dim)}
+.statusbar{position:fixed;bottom:0;left:0;right:0;z-index:70;display:flex;gap:20px;padding:5px 18px;background:var(--panel-2);border-top:1px solid var(--line);font-size:11.5px;color:var(--fg-dim)}
+.statusbar .ok{color:var(--phos)}
+.statusbar .mg{color:var(--magenta)}
+.statusbar .sp{margin-left:auto}
+
+@media (max-width:1100px){
+  body[data-view="chat"] .chat{grid-template-columns:1fr}
+  .panel{display:none}
+  .lrow{grid-template-columns:56px 40px minmax(0,1fr) 86px}
+  .lrow .ds,.lrow .tgs,.lrow .num.tok{display:none}
+}
+@media (max-width:820px){
+  .wrap{grid-template-columns:1fr}
+  .filters{display:none}
+  .banner,.toolrow,.results{padding-left:14px;padding-right:14px}
+}
+@media (max-width:900px){
+  .bar{flex-wrap:wrap;gap:10px 14px}
+  .cmd{order:3;flex:1 0 100%;max-width:none}
+  .toolrow{flex-wrap:wrap;row-gap:9px}
+  .toolrow .status{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="browse" data-mode="grid">
+<header class="bar">
+  <div class="logo">AETHER<span class="cursor" aria-hidden="true"></span></div>
+  <label class="cmd">
+    <span class="prompt">&gt;</span>
+    <input id="q" type="search" placeholder="buscar --nombre --etiqueta --escenario" aria-label="Buscar personajes">
+  </label>
+  <div class="right">
+    <button class="key">Entrar</button>
+    <button class="key solid">Nuevo personaje</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="filters">
+    <div class="fgroup">
+      <h3>Género</h3>
+      <div id="tagfilters"></div>
+    </div>
+    <div class="fgroup">
+      <h3>Formato</h3>
+      <button class="opt" aria-pressed="false"><span class="box">×</span> Un personaje</button>
+      <button class="opt" aria-pressed="false"><span class="box">×</span> Elenco múltiple</button>
+      <button class="opt" aria-pressed="false"><span class="box">×</span> Escenario abierto</button>
+    </div>
+    <div class="gauge">
+      <div class="row"><span>carga del clúster</span><b class="hl">37%</b></div>
+      <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="row" style="margin:8px 0 5px"><span>latencia media</span><b class="hl">0.9 s</b></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="browse">
+      <section class="banner">
+        <h1>Catálogo abierto: <span class="mg">2 513 084</span> personajes indexados.</h1>
+        <p>Sin algoritmos opacos. Filtra por género, formato o autor, ordena por lo que quieras y abre cualquier ficha para ver exactamente qué se le envía al modelo.</p>
+        <div class="meta">
+          <span>índice actualizado <b>hace 40 s</b></span>
+          <span>escenas activas <b>41 920</b></span>
+          <span>modelo <b>Æ-Opus / 8k</b></span>
+        </div>
+      </section>
+
+      <div class="toolrow">
+        <span class="lbl">Vista</span>
+        <div class="seg">
+          <button aria-pressed="true" onclick="setMode('grid',this)">Fichas</button>
+          <button aria-pressed="false" onclick="setMode('list',this)">Índice</button>
+        </div>
+        <span class="lbl">Orden</span>
+        <div class="seg">
+          <button aria-pressed="true">Tendencia</button>
+          <button aria-pressed="false">Nuevos</button>
+          <button aria-pressed="false">Chats</button>
+        </div>
+        <span class="status" id="count"></span>
+      </div>
+
+      <div class="results">
+        <div class="grid" id="grid"></div>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+
+    <div class="chat">
+      <section class="term">
+        <header class="term-head">
+          <button class="key" onclick="closeChat()">← esc</button>
+          <div class="th" id="chatAva"></div>
+          <b id="chatName"></b>
+          <span class="path" id="chatSub"></span>
+        </header>
+        <div class="log" id="log"></div>
+        <div class="input">
+          <div class="inbox">
+            <span class="prompt">&gt;</span>
+            <textarea placeholder="escribe tu turno · usa *asteriscos* para narrar" aria-label="Tu mensaje"></textarea>
+            <button>ENVIAR</button>
+          </div>
+          <div class="hints">
+            <span><kbd>↑</kbd> editar último turno</span>
+            <span><kbd>ctrl</kbd>+<kbd>r</kbd> regenerar</span>
+            <span><kbd>ctrl</kbd>+<kbd>k</kbd> comandos</span>
+          </div>
+        </div>
+      </section>
+      <aside class="panel">
+        <div>
+          <h3>Sesión</h3>
+          <div class="kv"><span>tokens</span><b>4 980 / 8 000</b></div>
+          <div class="kv"><span>turnos</span><b>24</b></div>
+          <div class="kv"><span>temperatura</span><b>0.82</b></div>
+          <div class="kv"><span>semilla</span><b>0x4F21</b></div>
+        </div>
+        <div>
+          <h3>Tu papel</h3>
+          <p><b class="hl">Sombra</b> — contrabandista sin barco, con una deuda que ya no puedes pagar.</p>
+        </div>
+        <div>
+          <h3>Memoria fijada</h3>
+          <p>La Nao Errante huye del bloqueo de Ánsar. La tripulación no sabe lo del cargamento.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="statusbar">
+  <span class="ok">● conectado</span>
+  <span>índice: 2 513 084</span>
+  <span class="mg">nsfw: off</span>
+  <span class="sp">Æ-OPUS · 8K · es-ES</span>
+</div>
+
+<script>
+const CHARS=[
+ {id:"valeria",n:"0417",name:"Valeria Ítaca",author:"nocheazul",hue:150,tagline:"«El cargamento no era tuyo. Dime de quién.»",blurb:"Capitana de la Nao Errante. Te sacó del agua por lástima y ahora la flota imperial la persigue por tu culpa.",tags:["Aventura","Fantasía","OC"],chats:"37.4k",tokens:"3.1k",live:true},
+ {id:"kael",n:"0231",name:"Kael Ordóñez",author:"vidrio_roto",hue:190,tagline:"«En Nueva Cádiz nadie muere de accidente.»",blurb:"Detective suspendido, tres pisos de expedientes y una prótesis que falla cuando llueve.",tags:["Misterio","Ciencia ficción","Noir"],chats:"21.8k",tokens:"4.4k"},
+ {id:"isolde",n:"0902",name:"Isolde de Brañagal",author:"tejedora",hue:118,tagline:"«Toca esa planta y te quedas sin dedo.»",blurb:"La herbolaria del bosque acepta un aprendiz por primera vez en cuarenta años.",tags:["Fantasía","Cotidiano","Mentora"],chats:"12.1k",tokens:"2.4k"},
+ {id:"nucleo",n:"0007",name:"NÚCLEO-7",author:"sistemas_libres",hue:168,tagline:"«Bienvenida, tripulante. Han pasado 211 años.»",blurb:"La inteligencia de una estación abandonada lleva dos siglos cuidando el jardín hidropónico.",tags:["Ciencia ficción","Misterio","IA"],chats:"9.7k",tokens:"3.8k",live:true},
+ {id:"mateo",n:"1188",name:"Mateo Rivas",author:"cafeteria_luna",hue:44,tagline:"«Tu café de siempre. Y siéntate, que traes mala cara.»",blurb:"Amigo de la infancia, barista del turno de noche. Nunca pregunta directamente.",tags:["Cotidiano","Romance","Fluff"],chats:"48.9k",tokens:"1.6k"},
+ {id:"marquesa",n:"0555",name:"La Marquesa de Ánsar",author:"cortejo",hue:320,tagline:"«Sonría. Nos están mirando los dos.»",blurb:"Te ha elegido como acompañante para la temporada de invierno. No es un favor: es una jugada.",tags:["Histórico","Romance","Intriga"],chats:"33.2k",tokens:"3.4k"},
+ {id:"tobias",n:"0688",name:"Hermano Tobías",author:"scriptorium",hue:56,tagline:"«Este mapa dibuja una costa que no existe.»",blurb:"Cartógrafo de Vall Fosca. Acaba de encontrar una carta náutica que se corrige sola.",tags:["Misterio","Histórico","Lento"],chats:"6.3k",tokens:"2.9k"},
+ {id:"huesped",n:"0013",name:"El Huésped",author:"casa_que_respira",hue:0,tagline:"«La casa se acostumbra a ti. Ten paciencia.»",blurb:"Heredaste la finca con una condición: no abrir el ala este. Alguien ya vivía dentro.",tags:["Terror","Misterio","Gótico"],chats:"15.5k",tokens:"2.2k"},
+ {id:"sarra",n:"0304",name:"Comandante Sarrá",author:"linea_de_fuego",hue:205,tagline:"«Cuatro horas de oxígeno. Prioriza.»",blurb:"Dirige la evacuación de Meridiana desde un búnker sin energía.",tags:["Ciencia ficción","Aventura","Táctico"],chats:"11.4k",tokens:"4.1k"},
+ {id:"yuki",n:"0742",name:"Yuki & Ren",author:"dosgatos",hue:268,tagline:"«Uno de los dos miente. Elige.»",blurb:"Gemelos del último curso. Te han pedido ayuda por separado y con versiones distintas.",tags:["Cotidiano","Misterio","Múltiple"],chats:"27.6k",tokens:"3.0k"},
+ {id:"orfeo",n:"0866",name:"Orfeo Vasari",author:"opera_negra",hue:344,tagline:"«Cantaré una vez más. Solo para usted.»",blurb:"El tenor que desapareció tras el incendio del Teatro Real ha vuelto sin una arruga.",tags:["Terror","Histórico","Romance"],chats:"8.8k",tokens:"3.6k"},
+ {id:"duna",n:"1024",name:"Duna",author:"nocheazul",hue:38,tagline:"«Yo conozco el desierto. Tú pagas el agua.»",blurb:"Guía de caravanas de doce años y lengua más rápida que su camello.",tags:["Aventura","Fantasía","Cotidiano"],chats:"19.2k",tokens:"2.7k"}
+];
+const TAGS=["Fantasía","Ciencia ficción","Romance","Misterio","Cotidiano","Terror","Histórico","Aventura"];
+
+function art(c,i){
+  const h=c.hue,id=c.id+"-"+i;
+  return `<svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Retrato de ${c.name}">
+  <defs>
+    <linearGradient id="t-${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="hsl(${h} 46% 22%)"/><stop offset="1" stop-color="hsl(${h} 50% 7%)"/>
+    </linearGradient>
+    <pattern id="s-${id}" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="none"/><path d="M0 3.5H4" stroke="hsl(${h} 70% 60%)" stroke-width=".6" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="120" height="150" fill="url(#t-${id})"/>
+  <circle cx="60" cy="52" r="30" fill="hsl(${h} 74% 58%)" opacity=".28"/>
+  <g fill="hsl(${h} 40% 5%)">
+    <ellipse cx="60" cy="64" rx="19" ry="22"/>
+    <path d="M60 82c-24 0-39 19-43 68h86c-4-49-19-68-43-68z"/>
+  </g>
+  <rect width="120" height="150" fill="url(#s-${id})"/>
+  <rect x="1.5" y="1.5" width="117" height="147" fill="none" stroke="hsl(${h} 70% 62%)" stroke-width="1" opacity=".3"/>
+</svg>`;
+}
+
+let active=new Set(),query="";
+const $=id=>document.getElementById(id);
+
+$("tagfilters").innerHTML=TAGS.map(t=>{
+  const n=CHARS.filter(c=>c.tags.includes(t)).length;
+  return `<button class="opt" aria-pressed="false" data-tag="${t}"><span class="box">✓</span>${t}<span class="n">${n}</span></button>`;
+}).join("");
+
+$("tagfilters").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const t=b.dataset.tag;
+  if(active.has(t)){active.delete(t);b.setAttribute("aria-pressed","false");}
+  else{active.add(t);b.setAttribute("aria-pressed","true");}
+  render();
+});
+
+function match(c){
+  const q=query.trim().toLowerCase();
+  const okT=active.size===0||c.tags.some(t=>active.has(t));
+  const okQ=!q||(c.name+c.blurb+c.author+c.tags.join(" ")).toLowerCase().includes(q);
+  return okT&&okQ;
+}
+
+function render(){
+  const list=CHARS.filter(match);
+  $("count").textContent=`${String(list.length).padStart(3,"0")} / ${String(CHARS.length).padStart(3,"0")} resultados`;
+  $("grid").innerHTML=list.map((c,i)=>`
+   <button class="card" onclick="openChat('${c.id}')">
+     <div class="top">
+       <div class="thumb">${art(c,i)}</div>
+       <div>
+         <div class="idline">CH-${c.n}</div>
+         <h3>${c.name}</h3>
+         <div class="by">@${c.author}</div>
+       </div>
+     </div>
+     <p class="quote">${c.tagline}</p>
+     <p class="desc">${c.blurb}</p>
+     <div class="tags">${c.tags.map(t=>`<span class="tg">${t.toLowerCase().replace(/ /g,"_")}</span>`).join("")}</div>
+     <div class="foot"><span>${c.chats} chats</span><span>${c.tokens} def.</span>${c.live?'<span class="live">● activo</span>':''}</div>
+   </button>`).join("");
+
+  $("list").innerHTML=`
+   <div class="lrow lhead"><span>id</span><span></span><span>nombre</span><span class="ds">escenario</span><span class="tgs">etiquetas</span><span class="num">chats</span><span class="num tok">def.</span></div>`+
+   list.map((c,i)=>`
+   <button class="lrow" onclick="openChat('${c.id}')">
+     <span class="idx">CH-${c.n}</span>
+     <span class="th">${art(c,i)}</span>
+     <span class="nm">${c.name} <span class="by">@${c.author}</span></span>
+     <span class="ds">${c.blurb}</span>
+     <span class="tgs"><span class="tg">${c.tags[0].toLowerCase()}</span></span>
+     <span class="num">${c.chats}</span>
+     <span class="num tok">${c.tokens}</span>
+   </button>`).join("");
+}
+function setMode(m,btn){
+  document.body.dataset.mode=m;
+  btn.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+}
+$("q").addEventListener("input",e=>{query=e.target.value;render();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.dataset.view==="chat")closeChat();});
+
+const SCRIPT=[
+ {who:"sys",html:'<div class="sys">— escena 3 · cubierta de popa · 04:12 · viento del noreste —</div>'},
+ {who:"char",html:"<p><em>La cubierta huele a brea caliente. No se gira cuando entras; sigue con la vista clavada en la línea de luces del bloqueo, tres millas a estribor.</em></p><p>Tres bergantines. Llevan veinte minutos repitiendo el mismo código de señales.</p>"},
+ {who:"me",html:"<p><em>me quedo en el umbral, sin acercarme a la barandilla</em></p><p>Puede que no vengan por nosotros.</p>"},
+ {who:"char",html:"<p><em>Suelta una risa corta, sin nada de gracia dentro, y se acerca hasta que la brasa de su cigarro te queda a la altura de la barbilla.</em></p><p>Tengo cuarenta y una personas durmiendo bajo tus pies. Dime qué había en esa caja antes de que amanezca.</p>"}
+];
+
+function openChat(id){
+  const c=CHARS.find(x=>x.id===id)||CHARS[0];
+  $("chatAva").innerHTML=art(c,2);
+  $("chatName").textContent=c.name;
+  $("chatSub").textContent=`~/chats/${c.id}/escena-3 · 24 turnos`;
+  $("log").innerHTML=SCRIPT.map(m=>{
+    if(m.who==="sys")return m.html;
+    return `<div class="entry ${m.who}">
+      <div class="head">${m.who==="char"?c.name+" · CH-"+c.n:"TÚ · SOMBRA"}</div>
+      <div class="body">${m.html}</div></div>`;
+  }).join("");
+  document.body.dataset.view="chat";
+  window.scrollTo(0,0);
+}
+function closeChat(){document.body.dataset.view="browse";}
+render();
+</script>
+</body>
+</html>
